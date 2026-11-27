@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071a14"><meta name="description" content="আমার খামার - খামারের সম্পূর্ণ হিসাব">
+<link rel="manifest" href="manifest.webmanifest">
+<title>আমার খামার</title>
+<style>
+:root{--bg:#06150f;--panel:#14251f;--panel2:#1c2d27;--line:#2b4038;--green:#00a879;--mint:#6be0bd;--text:#f1f7f3;--muted:#9db0a7;--gold:#d99a32;--blue:#4e9cf5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,"Noto Sans Bengali",sans-serif;padding-bottom:90px}
+header{position:sticky;top:0;background:#0d2119f2;backdrop-filter:blur(12px);padding:16px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #20372d;z-index:5}
+.brand{display:flex;gap:12px;align-items:center}.logo{background:#073e30;color:#39d6a6;border-radius:15px;padding:11px;font-size:25px}.brand h1{font-size:20px;margin:0}.brand small{color:var(--muted)}
+main{max-width:760px;margin:auto;padding:18px}.welcome{background:linear-gradient(125deg,#075b43,#087b59);border-radius:24px;padding:20px;margin:8px 0 18px}.welcome h2{margin:0 0 6px;font-size:22px}.welcome p{margin:0;color:#c1f2df}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:18px 0}.quick button{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:12px 4px;border-radius:15px;font-size:12px}.quick b{display:block;font-size:22px;margin-bottom:4px;color:var(--mint)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:17px}.stat small{color:var(--muted)}.num{font-size:27px;font-weight:750;margin:6px 0}.section{display:flex;justify-content:space-between;align-items:center;margin:25px 0 12px}.section h3{margin:0;font-size:18px}.btn{border:0;background:var(--green);color:white;border-radius:13px;padding:12px 16px;font-weight:700;font-size:15px}.btn.secondary{background:#1b382d;border:1px solid #32604e}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.module{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:17px;min-height:112px;text-align:left;color:var(--text)}.module span{font-size:25px}.module strong{display:block;margin-top:8px;font-size:16px}.module small{color:var(--muted)}
+.tabs{display:flex;gap:8px;overflow:auto;margin:15px 0}.tabs button{white-space:nowrap;background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:9px 14px;border-radius:30px}.tabs button.active{background:var(--green);color:white;border-color:var(--green)}
+.list{display:grid;gap:10px}.item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px}.item small{color:var(--muted)}.empty{text-align:center;padding:35px 10px;color:var(--muted)}.empty b{display:block;color:var(--text);font-size:18px;margin:10px}
+input,select,textarea{width:100%;background:#0b1c15;color:var(--text);border:1px solid #355044;border-radius:12px;padding:13px;font:inherit;margin:5px 0 13px}label{font-size:13px;color:#bdd0c6}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.actions{display:flex;gap:9px;justify-content:flex-end;margin-top:12px}.hidden{display:none!important}.bar{display:flex;gap:8px;align-items:center;justify-content:space-between}.pill{background:#073e30;color:#75e5c1;padding:5px 10px;border-radius:30px;font-size:12px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0d2119;border-top:1px solid #263d32;display:flex;justify-content:space-around;padding:10px 5px calc(10px + env(safe-area-inset-bottom));z-index:6}nav button{background:none;border:0;color:var(--muted);font-size:12px}nav button b{display:block;font-size:21px}nav button.active{color:var(--mint)}
+footer{text-align:center;color:#60776b;font-size:11px;margin:25px}
+@media(min-width:600px){.quick{grid-template-columns:repeat(4,1fr)}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">🐄</div><div><h1>আমার খামার</h1><small>খামারের সম্পূর্ণ ব্যবস্থাপনা</small></div></div><span class="pill">অফলাইন</span></header>
+<main>
+<section id="home">
+<div class="welcome"><h2>স্বাগতম আপনার খামারে 👋</h2><p>প্রতিদিনের হিসাব রাখুন সহজে, এক জায়গায়।</p></div>
+<div class="quick">
+<button onclick="openForm('animals')"><b>＋</b>গরু যোগ</button><button onclick="openForm('feed')"><b>🌾</b>খাবার দিন</button><button onclick="openForm('health')"><b>💉</b>টিকা/চিকিৎসা</button><button onclick="openForm('finance')"><b>৳</b>আয়-ব্যয়</button>
+</div>
+<div class="stats">
+<div class="stat"><small>মোট পশু-পাখি</small><div class="num" id="animalCount">০</div><small>সকল প্রোফাইল</small></div>
+<div class="stat"><small>আজকের খাবার খরচ</small><div class="num" id="feedCost">৳০</div><small>খাবার ব্যবস্থাপনা</small></div>
+<div class="stat"><small>এই মাসের আয়</small><div class="num" id="income">৳০</div><small>আয়ের হিসাব</small></div>
+<div class="stat"><small>এই মাসের ব্যয়</small><div class="num" id="expense">৳০</div><small>ব্যয়ের হিসাব</small></div>
+</div>
+<div class="section"><h3>খামারের মডিউলসমূহ</h3><button class="btn secondary" onclick="showPage('reports')">রিপোর্ট</button></div>
+<div class="grid">
+<button class="module" onclick="showPage('animals')"><span>🐾</span><strong>পশু প্রোফাইল ও তালিকা</strong><small>গরু, ছাগল, হাঁস, মুরগি, মাছ</small></button>
+<button class="module" onclick="showPage('feed')"><span>🌿</span><strong>দৈনিক খাবার</strong><small>খাবারের পরিমাণ ও খরচ</small></button>
+<button class="module" onclick="showPage('health')"><span>💉</span><strong>টিকা ও স্বাস্থ্যসেবা</strong><small>টিকা, কৃমিনাশক, চিকিৎসা</small></button>
+<button class="module" onclick="showPage('finance')"><span>💰</span><strong>আয়-ব্যয় ও দেনা-পাওনা</strong><small>লেনদেন ও লাভ-লোকসান</small></button>
+<button class="module" onclick="showPage('dairy')"><span>🥛</span><strong>দুধের হিসাব</strong><small>দুধ উৎপাদন ও বিক্রি</small></button>
+<button class="module" onclick="showPage('weight')"><span>⚖️</span><strong>ওজনের ইতিহাস</strong><small>ওজন মাপার রেকর্ড</small></button>
+<button class="module" onclick="showPage('breeding')"><span>❤️</span><strong>প্রজনন ও বাচ্চা</strong><small>গর্ভধারণ ও জন্মের তথ্য</small></button>
+<button class="module" onclick="showPage('reports')"><span>📊</span><strong>রিপোর্ট ও হিসাব</strong><small>সারাংশ ও প্রিন্ট</small></button>
+</div></section>
+<section id="page" class="hidden">
+<div class="bar"><button class="btn secondary" onclick="showPage('home')">← হোম</button><h2 id="pageTitle">তালিকা</h2><button class="btn" id="addBtn">＋ যোগ</button></div>
+<div id="filters" class="tabs"></div><div id="records" class="list"></div>
+</section>
+<section id="formPage" class="hidden">
+<div class="bar"><button class="btn secondary" onclick="backToList()">← ফিরে যান</button><h2 id="formTitle">নতুন তথ্য</h2></div>
+<form id="entryForm" class="card" onsubmit="saveEntry(event)"></form>
+</section>
+<section id="reports" class="hidden">
+<div class="section"><h2>রিপোর্ট ও হিসাব</h2><button class="btn secondary" onclick="window.print()">প্রিন্ট / PDF</button></div>
+<div class="stats"><div class="stat"><small>মোট পশু</small><div class="num" id="rAnimals">০</div></div><div class="stat"><small>মোট খাবার খরচ</small><div class="num" id="rFeed">৳০</div></div><div class="stat"><small>মোট আয়</small><div class="num" id="rIncome">৳০</div></div><div class="stat"><small>মোট ব্যয়</small><div class="num" id="rExpense">৳০</div></div></div><p class="card" id="profit">নিট লাভ/লোকসান: ৳০</p>
+</section>
+</main>
+<nav><button class="active" onclick="showPage('home',this)"><b>⌂</b>হোম</button><button onclick="showPage('animals',this)"><b>🐾</b>পশু</button><button onclick="showPage('feed',this)"><b>🌾</b>খাবার</button><button onclick="showPage('finance',this)"><b>৳</b>হিসাব</button><button onclick="showPage('health',this)"><b>💉</b>স্বাস্থ্য</button></nav>
+<footer>আমার খামার • আপনার তথ্য এই ফোনেই সংরক্ষিত থাকে</footer>
+<script>
+const keys={animals:'animals',feed:'feeds',health:'health',finance:'finance',dairy:'dairy',weight:'weights',breeding:'breeding'};
+const titles={animals:'পশু প্রোফাইল ও তালিকা',feed:'দৈনিক খাবার ব্যবস্থাপনা',health:'টিকা ও স্বাস্থ্যসেবা',finance:'আয়-ব্যয় ও দেনা-পাওনা',dairy:'দুধের দৈনিক হিসাব',weight:'ওজনের ইতিহাস',breeding:'প্রজনন ও বাচ্চার তথ্য'};
+let data={};Object.values(keys).forEach(k=>data[k]=JSON.parse(localStorage.getItem('ak_'+k)||'[]'));
+let current='animals',returnPage='home';
+const bn=n=>Number(n||0).toLocaleString('bn-BD');
+const money=n=>'৳'+bn(n);
+const today=()=>new Date().toISOString().slice(0,10);
+function persist(){Object.entries(data).forEach(([k,v])=>localStorage.setItem('ak_'+k,JSON.stringify(v)));refresh()}
+function refresh(){
+document.getElementById('animalCount').textContent=bn(data.animals.length);
+let todayFeed=data.feeds.filter(x=>x.date===today()).reduce((s,x)=>s+Number(x.cost||0),0);
+document.getElementById('feedCost').textContent=money(todayFeed);
+let inc=data.finance.filter(x=>x.type==='আয়').reduce((s,x)=>s+Number(x.amount||0),0), exp=data.finance.filter(x=>x.type==='ব্যয়').reduce((s,x)=>s+Number(x.amount||0),0);
+document.getElementById('income').textContent=money(inc);document.getElementById('expense').textContent=money(exp);
+['rAnimals','rFeed','rIncome','rExpense'].forEach((id,i)=>document.getElementById(id).textContent=[bn(data.animals.length),money(data.feeds.reduce((s,x)=>s+Number(x.cost||0),0)),money(inc),money(exp)][i]);
+document.getElementById('profit').textContent='নিট লাভ/লোকসান: '+money(inc-exp);
+}
+function hideSections(){['home','page','formPage','reports'].forEach(id=>document.getElementById(id).classList.add('hidden'))}
+function showPage(p,nav){
+hideSections();if(p==='home'){document.getElementById('home').classList.remove('hidden')}
+else if(p==='reports'){document.getElementById('reports').classList.remove('hidden');refresh()}
+else{current=p;document.getElementById('page').classList.remove('hidden');document.getElementById('pageTitle').textContent=titles[p]||p;document.getElementById('addBtn').onclick=()=>openForm(p);renderList()}
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(nav)nav.classList.add('active');
+}
+function renderList(){
+let arr=data[keys[current]]||[],el=document.getElementById('records');el.innerHTML='';
+if(!arr.length){el.innerHTML='<div class="empty"><div style="font-size:45px">🗂️</div><b>এখনো কোনো তথ্য যোগ করা হয়নি</b>নতুন তথ্য যোগ করতে উপরের ＋ বোতাম চাপুন</div>';return}
+arr.slice().reverse().forEach((x,i)=>{let d=document.createElement('div');d.className='item';let title=x.name||x.animal||x.category||x.type||titles[current];let detail=[x.category,x.date,x.weight?x.weight+' কেজি':'',x.quantity?x.quantity+' কেজি':'',x.amount?money(x.amount):'',x.cost?money(x.cost):'',x.note].filter(Boolean).join(' • ');d.innerHTML=`<div><strong></strong><br><small></small></div><button class="btn secondary">মুছুন</button>`;d.querySelector('strong').textContent=title;d.querySelector('small').textContent=detail;d.querySelector('button').onclick=()=>{if(confirm('এই রেকর্ডটি মুছবেন?')){arr.splice(arr.length-1-i,1);persist();renderList()}};el.appendChild(d)})
+}
+const field=(label,name,type='text',placeholder='',required=false)=>`<label>${label}</label><input name="${name}" type="${type}" placeholder="${placeholder}" ${required?'required':''}>`;
+function openForm(p){
+returnPage=p;current=p;hideSections();document.getElementById('formPage').classList.remove('hidden');document.getElementById('formTitle').textContent='নতুন তথ্য যোগ করুন';
+let f='';
+if(p==='animals')f=field('ট্যাগ / আইডি','tag')+field('নাম (ঐচ্ছিক)','name')+`<label>ক্যাটাগরি</label><select name="category"><option>দুধাল গাভী</option><option>ষাঁড়</option><option>বকনা</option><option>ছাগল</option><option>হাঁস</option><option>মুরগি</option><option>মাছ</option></select><label>বর্তমান অবস্থা</label><select name="status"><option>সুস্থ</option><option>দুধ দিচ্ছে</option><option>গর্ভবতী</option><option>অসুস্থ</option></select>`+field('জাত','breed')+field('বর্তমান ওজন (কেজি)','weight','number')+field('ক্রয়মূল্য (টাকা)','price','number')+field('জন্ম/ক্রয়ের তারিখ','date','date');
+if(p==='feed')f=`<label>খামার / পশু</label><select name="animal"><option>পুরো খামার</option>${data.animals.map(a=>`<option>${a.name||a.tag||a.category}</option>`).join('')}</select>`+field('খাবারের নাম','name','text','যেমন: ঘাস, ভুসি',true)+field('পরিমাণ (কেজি)','quantity','number','',true)+field('মোট খরচ (টাকা)','cost','number','',true)+field('তারিখ','date','date',today());
+if(p==='health')f=`<label>পশু নির্বাচন</label><select name="animal"><option>পুরো খামার</option>${data.animals.map(a=>`<option>${a.name||a.tag||a.category}</option>`).join('')}</select><label>ধরন</label><select name="category"><option>টিকা</option><option>কৃমিনাশক</option><option>চিকিৎসা</option><option>ভিটামিন</option></select>`+field('ওষুধ / টিকার নাম','name','text','',true)+field('পরবর্তী তারিখ','date','date')+field('খরচ (টাকা)','cost','number')+field('নোট','note');
+if(p==='finance')f=`<label>লেনদেনের ধরন</label><select name="type"><option>আয়</option><option>ব্যয়</option></select><label>ক্যাটাগরি</label><select name="category"><option>দুধ বিক্রি</option><option>পশু বিক্রি</option><option>খাবার</option><option>ওষুধ ও চিকিৎসা</option><option>শ্রমিক ও বেতন</option><option>অন্যান্য</option></select>`+field('টাকার পরিমাণ','amount','number','',true)+field('তারিখ','date','date',today())+field('বিবরণ','note');
+if(p==='dairy')f=`<label>পশু</label><select name="animal">${data.animals.map(a=>`<option>${a.name||a.tag||a.category}</option>`).join('')}</select>`+field('সকালের দুধ (লিটার)','morning','number')+field('বিকেলের দুধ (লিটার)','evening','number')+field('বিক্রির টাকা','amount','number')+field('তারিখ','date','date',today());
+if(p==='weight')f=`<label>পশু</label><select name="animal">${data.animals.map(a=>`<option>${a.name||a.tag||a.category}</option>`).join('')}</select>`+field('ওজন (কেজি)','weight','number','',true)+field('তারিখ','date','date',today());
+if(p==='breeding')f=`<label>পশু</label><select name="animal">${data.animals.map(a=>`<option>${a.name||a.tag||a.category}</option>`).join('')}</select><label>ঘটনা</label><select name="category"><option>প্রজনন</option><option>গর্ভধারণ</option><option>সম্ভাব্য বাচ্চা জন্ম</option><option>বাচ্চা জন্ম</option></select>`+field('তারিখ','date','date',today())+field('নোট','note');
+document.getElementById('entryForm').innerHTML=f+`<div class="actions"><button type="button" class="btn secondary" onclick="backToList()">বাতিল</button><button class="btn" type="submit">সংরক্ষণ করুন</button></div>`;
+}
+function saveEntry(e){e.preventDefault();let obj=Object.fromEntries(new FormData(e.target).entries());obj.id=Date.now();obj.date=obj.date||today();data[keys[current]].push(obj);persist();backToList()}
+function backToList(){showPage(returnPage==='home'?'home':returnPage)}
+refresh();
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
